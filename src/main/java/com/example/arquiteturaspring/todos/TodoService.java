@@ -22,8 +22,6 @@ public class TodoService {
    public TodoEntity salvar(TodoEntity novoTodoEntity) {
 
         todoValidator.validateTodo(novoTodoEntity);
-       String status = novoTodoEntity.getConcluido() == Boolean.TRUE ? "concluido" : "Não finalizada";
-       mailSender.enviar("todo" + novoTodoEntity.getDescricao() + "Foi para" + status);
 
        return todoRepository.save(novoTodoEntity);
 
